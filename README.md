@@ -60,7 +60,7 @@ everything in Magic happens inside **the box**, a white rectangle you draw first
 | draw the box | **click** for the bottom-left corner, **right-click** (two-finger click) for the top-right corner |
 | paint a layer into the box | move the mouse onto that layer in the toolbar and press **p** |
 | erase a layer from the box | mouse on that layer in the toolbar, press **e** |
-| delete **everything** in the box | **Ctrl + D** |
+| delete **everything** in the box | **Cmd + D** |
 | see the grid | **g** (1 square = 1 λ = 0.09 µm) |
 | see the box size | **b** (prints its size in λ in the console) |
 | zoom in / out | **z** / **Z** (shift+z) |
@@ -68,7 +68,8 @@ everything in Magic happens inside **the box**, a white rectangle you draw first
 | move around | arrow keys, or scroll |
 | select what's under the mouse | **s** (press again to grab more of what's connected) |
 | move / copy / delete the selection | **m** / **c** / **d** (move and copy go to where the mouse is) |
-| undo / redo | **u** / **U** |
+| undo / redo | **Cmd + Z** / **Cmd + Shift + Z** (or **u** / **U**) |
+| save / quit | **Cmd + S** / **Cmd + Q** (Magic asks before throwing away unsaved work) |
 | show design rule errors | white dots appear by themselves. box around them, press **?** to see why |
 
 keys only work when the mouse pointer is over the layout window. the full key list is in [`CHEATSHEET.txt`](CHEATSHEET.txt), or press **h** in Magic.
@@ -114,7 +115,7 @@ turn the grid on (**g**) and count squares as you draw. sizes are width × heigh
 
 no white dots? **save:** type `save inverter` in the console. white dots? box around them, press **?**, it tells you what's too small or too close.
 
-> **want to see a correct one first?** copy this whole block (copy button at its top right), click in the console, paste with **ctrl + V** (or cmd + V), press enter, then press **v** over the layout window. it draws a finished inverter you can copy from.
+> **want to see a correct one first?** copy this whole block (copy button at its top right), click in the console, paste with **cmd + V**, press enter, then press **v** over the layout window. it draws a finished inverter you can copy from.
 > ```
 > load inverter_example
 > box -8 -5 17 24; paint nwell
@@ -188,7 +189,7 @@ no white dots? **save:** type `save inverter` in the console. white dots? box ar
 | `ngspice: command not found` | open a new Terminal. still there? paste `eval "$(/opt/homebrew/bin/brew shellenv)"` and try again. |
 | ngspice: "unknown model pfet" / "unknown parameter (\*)" | make the netlist with `spiceout`, not `ext2spice`. |
 | ngspice: can't find `TSMC_180nm.txt` | put it in magic-work, next to the .cir file. |
-| cmd + Q closed everything | cmd + Q quits Magic too. save often. to quit Magic, type `quit` in the console. |
+| cmd shortcuts (cmd + D, Z, S, V…) do nothing | XQuartz needs a restart after installing: quit XQuartz (right-click its Dock icon → Quit), then open Magic again. |
 
 ---
 

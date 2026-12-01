@@ -16,7 +16,7 @@ PAINT AND ERASE
   mouse on a layer in the toolbar (right side), press  p   paint it into the box
   mouse on a layer in the toolbar, press  e                erase it from the box
   option + click on the layout   paint the layer under the pointer into the box
-  Ctrl+D                         erase everything in the box
+  Cmd+D                          erase everything in the box
   click a layer name in the toolbar to show it, right-click to hide it
 
 LAYERS
@@ -38,7 +38,7 @@ EDIT THE SELECTION
   m   move it to the pointer        M   stretch it
   c   copy it to the pointer        d   delete it
   r   rotate 90 degrees             f   flip left-right
-  u   undo                          U   redo
+  Cmd+Z  undo                       Cmd+Shift+Z  redo   (or u / U)
 
 VIEW
   z   zoom in                       Z   zoom out
@@ -65,6 +65,8 @@ NGSPICE
   ngspice inverter_test.cir
 
 MAC NOTES
-  - Cmd+Q quits Magic too, and Cmd+S does nothing. Save with  save mycell.
+  - Cmd+S saves, Cmd+Q quits (asks about unsaved work).
+  - Cmd+C / Cmd+V copy and paste in the console window.
+  - Cmd shortcuts dead? Quit XQuartz once (Dock icon > Quit), reopen Magic.
   - Open Magic from Launchpad/Spotlight, or Terminal:  open ~/Applications/Magic.app
   - F1-F12 keys need fn on laptops.

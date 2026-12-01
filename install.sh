@@ -46,6 +46,8 @@ if [ ! -d /Applications/Utilities/XQuartz.app ]; then
 fi
 # Macs have no middle mouse button. This makes Option+click = middle, Cmd+click = right.
 defaults write org.xquartz.X11 enable_fake_buttons -bool true
+# Let Cmd+key reach Magic (Cmd+D, Cmd+Z, Cmd+S, Cmd+Q...) instead of XQuartz's own menus.
+defaults write org.xquartz.X11 enable_key_equivalents -bool false
 
 say "4/6  Building Tcl/Tk and Magic $MAGIC_VERSION (takes 5-10 minutes)"
 # Magic draws with X11, so it needs an X11 Tk. Homebrew's tcl-tk is the native-Mac kind and Magic's

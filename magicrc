@@ -18,7 +18,18 @@ proc easyhelp {} {
 }
 macro h "easyhelp"
 
-# 4. spiceout: extract the current cell to <cell>.spice, ready for ngspice:
+# 4. Mac-style Cmd shortcuts. Magic sees Cmd as "Meta" on macOS; the installer turns off
+#    XQuartz's key equivalents so Cmd+key reaches Magic instead of XQuartz's menus.
+macro Meta_XK_d "erase \$"
+macro Meta_XK_z "undo"
+macro Meta_Shift_XK_z "redo"
+macro Meta_Shift_XK_Z "redo"
+macro Meta_XK_s "save"
+macro Meta_XK_q "quit"
+#    Cmd+C / Cmd+V / Cmd+X in the console window (it runs in tkcon's main interpreter).
+catch {tkcon master {event add <<Copy>> <Meta-Key-c>; event add <<Paste>> <Meta-Key-v>; event add <<Cut>> <Meta-Key-x>}}
+
+# 5. spiceout: extract the current cell to <cell>.spice, ready for ngspice:
 #    - ALL parasitic capacitances (cthresh 0)
 #    - real sizes in metres (scale off). With scale on, Magic 8.3.709 writes
 #      ad=100p next to .option scale=90n and ngspice shrinks the junctions ~0.
