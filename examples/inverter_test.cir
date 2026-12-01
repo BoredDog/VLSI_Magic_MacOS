@@ -1,0 +1,29 @@
+* First post-layout test: the inverter from the README walkthrough.
+* Needs (in this same folder): inverter.spice (made by spiceout in Magic)
+*                              TSMC_180nm.txt (from Moodle)
+* Run it from Terminal:  cd ~/magic-work   then   ngspice inverter_test.cir
+
+.include TSMC_180nm.txt
+.include inverter.spice
+
+* 1.8 V supply, and a square wave on input A
+Vdd Vdd gnd 1.8
+Vin A gnd PULSE(0 1.8 0n 50p 50p 10n 20n)
+* a small load on the output Y
+Cload Y gnd 10f
+
+.tran 0.05n 40n
+
+* delays measured at 50% of VDD (0.9 V)
+.meas tran tphl TRIG v(A) VAL=0.9 RISE=1 TARG v(Y) VAL=0.9 FALL=1
+.meas tran tplh TRIG v(A) VAL=0.9 FALL=1 TARG v(Y) VAL=0.9 RISE=1
+* average power = 1.8 V x average supply current (minus sign: ngspice counts it negative)
+.meas tran iavg AVG i(Vdd) FROM=10n TO=30n
+.meas tran pavg PARAM='-1.8*iavg'
+
+.control
+run
+set curplottitle="YourName-RollNo-Q-part"
+plot v(A) v(Y)
+.endc
+.end

@@ -1,0 +1,41 @@
+# ~/.magicrc  --  magic-easy settings (installed by magic-easy-mac/install.sh)
+# Magic reads this every time it starts. A .magicrc in your project folder
+# runs after this and wins.
+
+# 1. Start with the course technology (SCN6M_DEEP.09.tech27, lambda = 0.09 um)
+#    instead of Magic's empty "minimum" one. Same as: magic -T SCN6M_DEEP.09.tech27
+if {[tech name] eq "minimum"} { tech load SCN6M_DEEP.09.tech27 }
+
+# 2. The layer toolbar is on by default in Magic 8.3.709 (Options > Toolbar).
+#    Hover a layer there and press  p  to paint it into the box,  e  to erase.
+
+# 3. Press  h  in the layout window to print the cheat sheet in the console.
+proc easyhelp {} {
+    set f [file join $::env(HOME) .local magic share magic-easy CHEATSHEET.txt]
+    if {[catch {open $f} fh]} { puts "Cheat sheet not found at $f"; return }
+    puts [read $fh]
+    close $fh
+}
+macro h "easyhelp"
+
+# 4. spiceout: extract the current cell to <cell>.spice, ready for ngspice:
+#    - ALL parasitic capacitances (cthresh 0)
+#    - real sizes in metres (scale off). With scale on, Magic 8.3.709 writes
+#      ad=100p next to .option scale=90n and ngspice shrinks the junctions ~0.
+#    - drops the " **FLOATING" tags 8.3.709 adds, which ngspice can't parse
+#    - pfet/nfet renamed to the course models CMOSP/CMOSN (TSMC_180nm.txt)
+proc spiceout {} {
+    set cell [cellname list window]
+    if {$cell eq "(UNNAMED)"} { puts "Save the cell first:  :save mycell   then spiceout"; return }
+    extract all
+    ext2spice cthresh 0
+    ext2spice scale off
+    ext2spice
+    set f "$cell.spice"
+    set fh [open $f]; set text [read $fh]; close $fh
+    set text [regsub -all -line {^(M\S+(?:\s+\S+){4}\s+)pfet\M} $text {\1CMOSP}]
+    set text [regsub -all -line {^(M\S+(?:\s+\S+){4}\s+)nfet\M} $text {\1CMOSN}]
+    set text [regsub -all -line {[ \t]+\*\*FLOATING[ \t]*$} $text {}]
+    set fh [open $f w]; puts -nonewline $fh $text; close $fh
+    puts "Wrote [file normalize $f]  (models: CMOSP / CMOSN)"
+}
