@@ -61,6 +61,7 @@ everything in Magic happens inside **the box**, a white rectangle you draw first
 | paint a layer into the box | move the mouse onto that layer in the toolbar and press **p** |
 | erase a layer from the box | mouse on that layer in the toolbar, press **e** |
 | delete **everything** in the box | **Cmd + D** |
+| **with a mouse:** paint / erase | **click the scroll wheel** on a toolbar layer (or on paint in the layout) to paint it into the box. **shift + wheel-click** erases. on a trackpad, **option + click** does the same as a wheel-click |
 | see the grid | **g** (1 square = 1 λ = 0.09 µm) |
 | see the box size | **b** (prints its size in λ in the console) |
 | zoom in / out | **z** / **Z** (shift+z) |

@@ -15,7 +15,9 @@ THE BOX
 PAINT AND ERASE
   mouse on a layer in the toolbar (right side), press  p   paint it into the box
   mouse on a layer in the toolbar, press  e                erase it from the box
-  option + click on the layout   paint the layer under the pointer into the box
+  mouse: scroll-wheel click      paint the layer under the pointer (layout or toolbar)
+  mouse: shift + wheel click     erase it
+  trackpad: option + click       same as a scroll-wheel click
   Cmd+D                          erase everything in the box
   click a layer name in the toolbar to show it, right-click to hide it
 
