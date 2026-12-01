@@ -41,7 +41,7 @@ EDIT THE SELECTION
   u   undo                          U   redo
 
 VIEW
-  z   zoom out                      Z   zoom in
+  z   zoom in                       Z   zoom out
   v   fit everything on screen      Ctrl+Z  zoom to the box
   arrow keys / scroll   move around
   x   show inside a placed block    X   hide it again

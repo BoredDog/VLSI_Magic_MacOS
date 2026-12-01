@@ -62,7 +62,7 @@ everything in Magic happens inside **the box**, a white rectangle you draw first
 | erase a layer from the box | mouse on that layer in the toolbar, press **e** |
 | see the grid | **g** (1 square = 1 λ = 0.09 µm) |
 | see the box size | **b** (prints its size in λ in the console) |
-| zoom in / out | **Z** (shift+z) / **z** |
+| zoom in / out | **z** / **Z** (shift+z) |
 | fit everything on screen | **v** |
 | move around | arrow keys, or scroll |
 | select what's under the mouse | **s** (press again to grab more of what's connected) |
@@ -88,11 +88,11 @@ keys only work when the mouse pointer is over the layout window. the full key li
 
 ## 4. Your first layout: an inverter
 
-this is what you're making (a screenshot from Magic):
+this is what you're making (a screenshot from Magic with the grid on, each small square = 1 λ):
 
 ![inverter layout in Magic](images/inverter.png)
 
-the red stripes where poly crosses the diffusion are the two transistors: PMOS on top (inside the n-well), NMOS at the bottom.
+where the red poly crosses the diffusion are the two transistors: PMOS on top (inside the n-well), NMOS at the bottom.
 
 turn the grid on (**g**) and count squares as you draw. sizes are width × height in λ.
 

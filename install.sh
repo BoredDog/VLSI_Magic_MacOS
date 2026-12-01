@@ -96,7 +96,7 @@ cp "$HERE/magicrc" "$HOME/.magicrc"
 # if that's denied, it goes in the home folder instead). Files are saved in ~/magic-work.
 LAUNCHER="$HOME/Desktop/Magic.command"
 write_launcher() {
-  printf '#!/bin/bash\ncd "$HOME/magic-work"\nexec "%s/bin/magic" -d XR "$@"\n' "$PREFIX" > "$1" && chmod +x "$1"
+  printf '#!/bin/bash\ncd "$HOME/magic-work"\nexec "%s/bin/magic" -d X11 "$@"\n' "$PREFIX" > "$1" && chmod +x "$1"
 }
 write_launcher "$LAUNCHER" 2>/dev/null || { LAUNCHER="$HOME/Magic.command"; write_launcher "$LAUNCHER"; }
 
@@ -117,7 +117,7 @@ rm -rf "$BUILD"
 say "Done! Magic $MAGIC_VERSION is installed."
 cat <<EOF
   Start it:   double-click $LAUNCHER
-              (or in a new Terminal: cd ~/magic-work && magic -d XR)
+              (or in a new Terminal: cd ~/magic-work && magic -d X11)
   Help:       press h inside the layout window, or read
               $SHARE/CHEATSHEET.txt
   Netlist:    type  spiceout  in the Magic console -> <cell>.spice ready for ngspice
