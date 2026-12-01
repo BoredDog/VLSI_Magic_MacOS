@@ -1,40 +1,37 @@
-MAGIC CHEAT SHEET (beginner, macOS) -- VLSI course setup
-=========================================================
+MAGIC CHEAT SHEET (macOS)
+=========================
 Press h in the layout window to see this again.
-Keys work when the mouse pointer is over the layout window.
+Keys only work when the mouse pointer is over the layout window.
 
-THE ONE IDEA: everything happens inside "the box" (the white rectangle).
-You draw the box first, then you paint, erase, move or copy what is in it.
+Everything happens inside "the box" (the white rectangle): draw the box,
+then paint, erase, move or copy what's in it.
 
-THIS SETUP
-  The course tech file SCN6M_DEEP.09.tech27 loads automatically
-  (lambda = 0.09 um; one grid square = 1 lambda). You can still type the
-  course command  magic -T SCN6M_DEEP.09.tech27 mycell.mag  -- same result.
-  Options > Tech Manager should say: scmos (version 2001a).
+THE BOX
+  click                    bottom-left corner of the box goes here
+  right-click (2 fingers)  top-right corner of the box goes here
+  b                        print the box size (in lambda) in the console
+  g                        grid on/off (1 square = 1 lambda = 0.09 um)
 
-MOUSE ON A MAC
-  Click                   move the box's lower-left corner here
-  Right-click (2 fingers) move the box's upper-right corner here
-  Option + click          paint the layer under the pointer into the box
-                          (this is the "scroll-wheel click" in the slides)
-  Option + Shift + click  erase the layer under the pointer from the box
-  Scroll                  pan up/down;  Shift + scroll pans left/right
-  (Option + click works because the installer turned on XQuartz's
-   "Emulate three button mouse". Cmd + click is also a right-click.)
+PAINT AND ERASE
+  mouse on a layer in the toolbar (right side), press  p   paint it into the box
+  mouse on a layer in the toolbar, press  e                erase it from the box
+  option + click on the layout   paint the layer under the pointer into the box
+  Ctrl+D                         erase everything in the box
+  click a layer name in the toolbar to show it, right-click to hide it
 
-PAINT AND ERASE (the easy way)
-  Layer toolbar (right side): hover a layer, press  p  to paint it into
-  the box,  e  to erase it. Click a layer name to show it, right-click to hide.
-  p   then type a layer name, Enter    paint, e.g.  p  ndif
-  Ctrl+D                               erase everything in the box
-  Layer names: nwell pdif ndif poly pdc ndc pc nsc(n-well contact) m1 m2
-               m2c (m1-m2 via)
+LAYERS
+  nwell        area where PMOS goes
+  pdif ndif    p / n diffusion (source and drain)
+  poly         gate (poly crossing diffusion = transistor)
+  pdc ndc      metal1 to p / n diffusion contact
+  pc           metal1 to poly contact
+  nsc          n-well contact (tie every n-well to Vdd with one)
+  m1 m2 m2c    metal 1, metal 2, via between them
 
 SELECT
-  s        select what is under the pointer (press again to grab more
-           of what is connected to it; a third time = the whole net)
+  s        select what's under the pointer (again = more of what's connected)
   a        select everything visible in the box
-  i        select the cell (sub-block) under the pointer
+  i        select the placed block under the pointer
   ,        clear the selection
 
 EDIT THE SELECTION
@@ -44,38 +41,30 @@ EDIT THE SELECTION
   u   undo                          U   redo
 
 VIEW
-  z   zoom OUT                      Z   zoom IN
+  z   zoom out                      Z   zoom in
   v   fit everything on screen      Ctrl+Z  zoom to the box
-  arrow keys  pan                   g   grid on/off
-  x   expand (show inside cells)    X   unexpand
+  arrow keys / scroll   move around
+  x   show inside a placed block    X   hide it again
 
-CHECK YOUR DESIGN (DRC = design rule check; white dots = errors)
-  ?   why is this a DRC error? (for the box)
-  !   jump to the next DRC error
+DESIGN RULE ERRORS (white dots)
+  ?   why is this an error? (for what's in the box)
+  !   jump to the next error
 
-TYPE COMMANDS: in the CONSOLE window type them as shown below.
-  (In the LAYOUT window, press  :  first, then type. Don't type the : in the console.)
-  load mycell         open or start a cell called mycell
-  label Vdd           put a label (pin name) in the box
-  getcell inverter    place a copy of inverter.mag (for building bigger blocks)
+CONSOLE COMMANDS (type in the console window, no ":" in front)
+  load mycell         open or start a layout called mycell
   save mycell         save it as mycell.mag
-  w (key)             save everything that changed
+  label Vdd           name the metal in the box (pin name)
+  getcell inverter    place a copy of inverter.mag
+  spiceout            make mycell.spice for ngspice
+  quit                close Magic
+  (in the layout window you can also press  :  and type the same commands)
 
-LAYOUT -> NGSPICE (post-layout simulation)
-  1. Label every pin (Vdd, GND, inputs, outputs) and :save.
-  2. Type  spiceout  in the console. It writes mycell.spice with all parasitic
-     caps, real sizes, and models renamed pfet->CMOSP, nfet->CMOSN.
-     Don't use plain ext2spice: in this Magic its output breaks ngspice or,
-     worse, silently makes delays ~15% too fast. spiceout fixes that.
-  3. In your test deck:  .include TSMC_180nm.txt   .include mycell.spice
-     add a Vdd source and inputs (gnd is ground already), then run:
-     ngspice mytest.cir
+NGSPICE
+  put TSMC_180nm.txt (from Moodle) next to your .cir file, then in Terminal:
+  cd ~/magic-work
+  ngspice inverter_test.cir
 
-THE COURSE SLIDES ARE FROM AN OLDER MAGIC. In this Magic (8.3):
-  z is zoom OUT and Z is zoom IN    r rotates (redo is U)    drc why is  ?  not y
-
-MAC GOTCHAS
-  - Cmd+Q quits XQuartz AND Magic. Save first.
-  - Cmd+S does nothing. Use  w  or  :save.
-  - F1-F12 (quick paint keys) need the fn key on laptops.
-  - Keep TSMC_180nm.txt (from Moodle) in your project folder for ngspice.
+MAC NOTES
+  - Cmd+Q quits Magic too, and Cmd+S does nothing. Save with  save mycell.
+  - Leave the Terminal window that opens with Magic open.
+  - F1-F12 keys need fn on laptops.
