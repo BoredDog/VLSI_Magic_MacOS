@@ -88,18 +88,13 @@ keys only work when the mouse pointer is over the layout window. the full key li
 
 ## 4. Your first layout: an inverter
 
-turn the grid on (**g**) and count squares as you draw. sizes are width × height in λ.
+this is what you're making (a screenshot from Magic):
 
-```
-   ┌──────── m1 (Vdd) ────────┐
-   │ nsc         nwell        │
-   │   pdc │poly│ pdc         │   ← PMOS: pdif 12×8, poly 2 wide crossing it
-   │       │    │             │
- A─m1─pc───┤    ├── m1 ──── Y │   ← input on poly, output joins both drains
-   │       │    │             │
-   │   ndc │poly│ ndc         │   ← NMOS: ndif 12×4
-   └──────── m1 (GND) ────────┘
-```
+![inverter layout in Magic](images/inverter.png)
+
+the red stripes where poly crosses the diffusion are the two transistors: PMOS on top (inside the n-well), NMOS at the bottom.
+
+turn the grid on (**g**) and count squares as you draw. sizes are width × height in λ.
 
 1. **n-well:** box 25 × 29 at the top, paint `nwell`.
 2. **PMOS:** inside the n-well, box 12 × 8, paint `pdif`.
