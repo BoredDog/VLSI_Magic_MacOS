@@ -92,13 +92,34 @@ if [ -f "$HOME/.magicrc" ] && ! cmp -s "$HERE/magicrc" "$HOME/.magicrc"; then
 fi
 cp "$HERE/magicrc" "$HOME/.magicrc"
 
-# Double-click launcher on the Desktop (macOS may ask Terminal for Desktop access;
-# if that's denied, it goes in the home folder instead). Files are saved in ~/magic-work.
-LAUNCHER="$HOME/Desktop/Magic.command"
-write_launcher() {
-  printf '#!/bin/bash\ncd "$HOME/magic-work"\nexec "%s/bin/magic" -d X11 "$@"\n' "$PREFIX" > "$1" && chmod +x "$1"
-}
-write_launcher "$LAUNCHER" 2>/dev/null || { LAUNCHER="$HOME/Magic.command"; write_launcher "$LAUNCHER"; }
+# Magic.app in the user's Applications folder (Launchpad, Spotlight, Finder). It starts Magic
+# directly, with no Terminal window. LSUIElement keeps a non-Cocoa app from "not responding" in the Dock.
+APP="$HOME/Applications/Magic.app"
+mkdir -p "$APP/Contents/MacOS"
+cat > "$APP/Contents/Info.plist" <<EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key><string>Magic</string>
+  <key>CFBundleDisplayName</key><string>Magic</string>
+  <key>CFBundleIdentifier</key><string>local.magic-easy</string>
+  <key>CFBundleExecutable</key><string>Magic</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleVersion</key><string>$MAGIC_VERSION</string>
+  <key>LSUIElement</key><true/>
+</dict>
+</plist>
+EOF
+cat > "$APP/Contents/MacOS/Magic" <<EOF
+#!/bin/bash
+# Starts Magic (installed by magic-easy). Your files are saved in ~/magic-work.
+[ -n "\$DISPLAY" ] || export DISPLAY="\$(launchctl getenv DISPLAY)"
+mkdir -p "\$HOME/magic-work" && cd "\$HOME/magic-work"
+exec "$PREFIX/bin/magic" -d X11 "\$@"
+EOF
+chmod +x "$APP/Contents/MacOS/Magic"
+rm -f "$HOME/Desktop/Magic.command" "$HOME/Magic.command"   # launchers from older versions of this installer
 
 # Put magic on the PATH for Terminal use.
 LINE="export PATH=\"$PREFIX/bin:\$PATH\""
@@ -116,8 +137,8 @@ rm -rf "$BUILD"
 
 say "Done! Magic $MAGIC_VERSION is installed."
 cat <<EOF
-  Start it:   double-click $LAUNCHER
-              (or in a new Terminal: cd ~/magic-work && magic -d X11)
+  Start it:   open "Magic" from Launchpad, Spotlight (cmd+space, type Magic)
+              or Finder > Applications. From Terminal:  open ~/Applications/Magic.app
   Help:       press h inside the layout window, or read
               $SHARE/CHEATSHEET.txt
   Netlist:    type  spiceout  in the Magic console -> <cell>.spice ready for ngspice

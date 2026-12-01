@@ -66,5 +66,5 @@ NGSPICE
 
 MAC NOTES
   - Cmd+Q quits Magic too, and Cmd+S does nothing. Save with  save mycell.
-  - Leave the Terminal window that opens with Magic open.
+  - Open Magic from Launchpad/Spotlight, or Terminal:  open ~/Applications/Magic.app
   - F1-F12 keys need fn on laptops.

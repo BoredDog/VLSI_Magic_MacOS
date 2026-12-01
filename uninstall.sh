@@ -3,6 +3,7 @@
 # and leaves Homebrew packages and XQuartz installed (other apps may use them).
 set -eu
 rm -rf "$HOME/.local/magic"
+rm -rf "$HOME/Applications/Magic.app"
 rm -f "$HOME/Desktop/Magic.command" "$HOME/Magic.command"
 defaults delete org.xquartz.X11 enable_fake_buttons 2>/dev/null || true
 if grep -qs "magic-easy" "$HOME/.magicrc"; then

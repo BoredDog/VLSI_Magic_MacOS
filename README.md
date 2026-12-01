@@ -28,7 +28,7 @@ type `bash` and a space in Terminal, drag `install.sh` from that folder into the
 ```
 bash /Users/yourname/Downloads/VLSI_Magic_MacOS-main/install.sh
 ```
-- if a pop-up asks about **Downloads** or **Desktop** access → **Allow**
+- if a pop-up asks about **Downloads** access → **Allow**
 - it takes 10–15 min, lots of text scrolls, that's fine
 - done when it says **`Done! Magic 8.3.709 is installed.`**
 
@@ -40,9 +40,9 @@ Apple menu → **Log Out**, log back in. only needed the first time.
 
 ## 2. Open Magic
 
-double-click **Magic** on your Desktop.
+open **Magic** like any app: Launchpad, Spotlight (**cmd + space**, type `Magic`, enter), or Finder → Applications.
+from Terminal: `open ~/Applications/Magic.app`
 
-- a **Terminal window** opens first. **leave it open** (minimise it), closing it closes Magic.
 - the **layout window** (black) is where you draw.
 - the **console window** (text) is where you type commands. it's often hiding behind the layout window.
 - the column of coloured squares on the right of the layout window is the **layer toolbar**.
@@ -180,9 +180,8 @@ no white dots? **save:** type `save inverter` in the console. white dots? box ar
 | `brew: command not found` | Homebrew isn't installed, or you skipped its "Next steps". redo 1a, then open a new Terminal. |
 | installer stops with a red ERROR | copy the last ~30 lines and send them to whoever sent you this. |
 | "Operation not permitted" running the installer | you clicked "Don't Allow". System Settings → Privacy & Security → Files and Folders → Terminal → turn on Downloads, run it again. |
-| no Magic icon on the Desktop | it's in your home folder instead (Finder → Go → Home → `Magic.command`). |
+| can't find the Magic app | Finder → Go → Home → Applications → Magic. or in Terminal: `open ~/Applications/Magic.app` |
 | no layout window / "couldn't connect to display" | log out and back in (1d). still stuck? open XQuartz (Applications → Utilities) and try again. |
-| Magic suddenly closed | you closed the Terminal window that opened with it. leave that one open. |
 | keys do nothing | the mouse pointer has to be over the layout window. |
 | typing `:` in front of a command gives "invalid command name" | in the console, type commands without `:` (the `:` is only for typing commands in the layout window). |
 | `ngspice: command not found` | open a new Terminal. still there? paste `eval "$(/opt/homebrew/bin/brew shellenv)"` and try again. |
@@ -199,4 +198,4 @@ bash ~/.local/magic/share/magic-easy/uninstall.sh
 ```
 your layouts in magic-work are kept.
 
-the installer builds Magic and the Tcl/Tk it runs on into a hidden folder `~/.local/magic`, installs ngspice, gnu-sed and XQuartz with Homebrew, turns on XQuartz's three-button mouse, writes `~/.magicrc` (backing up any old one), creates magic-work with a test file, puts a Magic icon on the Desktop, and adds a PATH line to `~/.zshrc` (and Homebrew's to `~/.zprofile` if missing).
+the installer builds Magic and the Tcl/Tk it runs on into a hidden folder `~/.local/magic`, installs ngspice, gnu-sed and XQuartz with Homebrew, turns on XQuartz's three-button mouse, writes `~/.magicrc` (backing up any old one), creates magic-work with a test file, adds a Magic app to your Applications folder, and adds a PATH line to `~/.zshrc` (and Homebrew's to `~/.zprofile` if missing).
