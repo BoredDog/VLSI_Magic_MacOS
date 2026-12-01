@@ -60,6 +60,7 @@ everything in Magic happens inside **the box**, a white rectangle you draw first
 | draw the box | **click** for the bottom-left corner, **right-click** (two-finger click) for the top-right corner |
 | paint a layer into the box | move the mouse onto that layer in the toolbar and press **p** |
 | erase a layer from the box | mouse on that layer in the toolbar, press **e** |
+| delete **everything** in the box | **Ctrl + D** |
 | see the grid | **g** (1 square = 1 λ = 0.09 µm) |
 | see the box size | **b** (prints its size in λ in the console) |
 | zoom in / out | **z** / **Z** (shift+z) |
